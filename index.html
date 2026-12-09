@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090611">
+  <title>Diamond Mods — Private Downloads</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="backdrop"></div>
+  <div class="shade"></div>
+  <header class="topbar">
+    <a class="wordmark" href="#" aria-label="Diamond Mods home">
+      <span class="mark">◆</span><span>DIAMOND <b>MODS</b><small>COMMUNITY / DOWNLOADS</small></span>
+    </a>
+    <nav>
+      <a href="#library">LIBRARY</a>
+      <a href="https://discord.gg/rtek7MmDb" target="_blank" rel="noopener">DISCORD ↗</a>
+      <button id="signOutBtn" class="quiet hidden">SIGN OUT</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span></span> PRIVATE COMMUNITY ARCHIVE</div>
+      <h1>THE <em>DIAMOND</em><br>DOWNLOADS.</h1>
+      <p class="intro">A private drop point for the community. Sign in to access the current file archive.</p>
+      <div class="hero-meta">
+        <span>PSN / <b>DiamondMxdz_</b></span><i></i><span>DIAMOND MODS COMMUNITY</span>
+      </div>
+    </section>
+
+    <section class="auth-panel panel" id="authPanel">
+      <div class="panel-head"><div><span class="kicker">MEMBER ACCESS</span><h2>Sign in to continue</h2></div><span class="lock">◆ SECURE ACCESS</span></div>
+      <form id="authForm">
+        <label for="email">EMAIL ADDRESS</label>
+        <input id="email" type="email" autocomplete="username" placeholder="you@example.com" required>
+        <label for="password">PASSWORD</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+        <button class="primary" type="submit">ENTER THE ARCHIVE <span>↗</span></button>
+      </form>
+      <p class="fine">Accounts are created/invited by the site administrator. Public sign-up is disabled.</p>
+      <p id="authMessage" class="message" role="status"></p>
+    </section>
+
+    <section id="library" class="library hidden">
+      <div class="section-title"><div><span class="kicker">THE ARCHIVE</span><h2>Available files<span class="dot">.</span></h2></div><span id="memberLabel" class="member-label"></span></div>
+      <div id="adminPanel" class="panel admin-panel hidden">
+        <div class="panel-head"><div><span class="kicker">ADMIN TOOLS</span><h3>Upload a new drop</h3></div><span class="lock">◆ ADMIN</span></div>
+        <form id="uploadForm" class="upload-form">
+          <input id="fileName" type="text" placeholder="Display name (optional)">
+          <input id="fileInput" type="file" required>
+          <button class="primary" type="submit">UPLOAD FILE <span>↑</span></button>
+        </form>
+        <p class="fine">Files are stored in a private bucket. Only signed-in members can download them.</p>
+        <p id="uploadMessage" class="message" role="status"></p>
+      </div>
+      <div id="fileList" class="file-list"><div class="empty">Sign in to load the archive…</div></div>
+      <p id="libraryMessage" class="message" role="status"></p>
+    </section>
+  </main>
+
+  <footer><span>DIAMOND MODS © <span id="year"></span></span><span>BUILT FOR THE COMMUNITY <b>◆</b></span></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
